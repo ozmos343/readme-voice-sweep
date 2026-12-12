@@ -26,8 +26,8 @@ boilerplate earns it. the joke is load-bearing or it isn't there.
 
 54 repos, all with readmes (360,668 bytes total), 0 forks, 0 archived.
 9 batches of 6 repos, size-balanced (~40kb of readme per batch), one
-batch every 45 minutes via the `readme-voice-sweep` cron. first batch
-within one interval of setup (~13:50 cst), last batch ~19:50 cst —
+batch every 45 minutes via the `readme-voice-sweep` cron. first batch 13:11 cst,
+last batch ~19:11 cst —
 done today, inside oz's 21:30 proactivity window.
 
 ## each run
