@@ -15,13 +15,13 @@ status: pending / done / failed / skipped. update status, date, and commit after
 | 10 | markus-mirror | README.md | 2495 | — | pending | | requeued 2026-12-12: oz authorized fresh clones ~13:56 cst |
 | 3 | daily | README.md | 1936 | clones/daily | done | 2026-12-12 | 799680a |
 | 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | done | 2026-12-12 | 58104fc |
-| 4 | 343-harness | README.md | 20897 | — | pending | | |
-| 4 | living-wiki-explorer | README.md | 5025 | — | pending | | |
-| 4 | ssr-kit | README.md | 4960 | ~/workspace/ssr-kit | pending | | |
-| 4 | gigglebitch-vscode | README.md | 3349 | ~/workspace/gigglebitch-vscode | pending | | |
-| 4 | ozmos343 | README.md | 2939 | — | pending | | |
-| 4 | etymography | README.md | 1359 | — | pending | | |
-| 4 | recomp-launcher | README.md | 1356 | — | pending | | |
+| 4 | 343-harness | README.md | 20897 | clones/343-harness | done | 2026-12-12 | a23c9bb |
+| 4 | living-wiki-explorer | README.md | 5025 | clones/living-wiki-explorer | done | 2026-12-12 | 405a318 |
+| 4 | ssr-kit | README.md | 4960 | ~/workspace/ssr-kit | done | 2026-12-12 | 9f091db |
+| 4 | gigglebitch-vscode | README.md | 3349 | ~/workspace/gigglebitch-vscode | done | 2026-12-12 | f61f3e8 |
+| 4 | ozmos343 | README.md | 2939 | clones/ozmos343 | done | 2026-12-12 | 0ee4e4e |
+| 4 | etymography | README.md | 1359 | clones/etymography | done | 2026-12-12 | 64a71db |
+| 4 | recomp-launcher | README.md | 1356 | clones/recomp-launcher | done | 2026-12-12 | ddbaa66 |
 | 5 | ipa-repo | README.md | 20752 | ~/workspace/ipa-repo | pending | | |
 | 5 | docs-site | README.md | 6241 | ~/workspace/docs-site | pending | | |
 | 5 | cads-api | README.md | 4301 | ~/workspace/cads-api | pending | | |
@@ -73,3 +73,5 @@ batch 2026-12-12 13:56 cst (batch 3 remainder): daily + dash-refresh done. deplo
 requeue 2026-12-12 ~14:05 cst: the four clone-blocked repos were still marked failed, and the cron only takes pending repos — left alone, they would have been skipped for good despite oz's ~13:56 authorization. gigglebitch (42kb) is pending again as batch 1, so it runs next, alone, as originally balanced. ozmos-343, rhymecrafter, and markus-mirror (~6kb together) move to a new batch 10 at the end rather than unbalancing a mid-sweep batch. retention-pond and specs were rewritten before oz's fix-stale-deploy rule (~13:53 cst), so the final run revisits just their deploy sections before the final report; rng needs no revisit — it is still pending in batch 8 and gets the fix in its normal pass.
 
 batch 2026-12-12 14:41 cst (batch 1): gigglebitch done (81a0c89, fresh clone under clones/). deploy fix: the manual ec2 pathway (pull on box + install + copy unit + daemon-reload + restart) rewritten to the deployment-driver pathway with the token-at-/.deploy-token success rule — but flagged in-section and here: this api has no deploy-budget registry entry (the registry `gigglebitch` slug is the web frontend at glitch.casuconsulto.click, source ~/workspace/vercel-apps/gigglebitch), so no slug was invented; bootstrap is a service-channel registry entry whose manifest encodes the old manual steps, which are preserved in the readme as that spec. other stale flags (already documented in the readme, preserved): `GET /` route list missing `POST /preview/stream`; requirements.txt still pins discord.py==2.5.2; daily embed page still runs the old in-browser js engine; harness tunnel has no auth token set yet. preservation check: code blocks, links, tables, headings byte-identical; no inline-code span lost.
+
+batch 2026-12-12 15:26 cst (batch 4): all seven done, no failures — 343-harness a23c9bb, living-wiki-explorer 405a318, ssr-kit 9f091db, gigglebitch-vscode f61f3e8, ozmos343 0ee4e4e, etymography 64a71db, recomp-launcher ddbaa66. deploy fixes: living-wiki-explorer direct `vercel deploy --prod`/`vercel link`/`VERCEL_SCOPE` replaced with the driver (slug `living-wiki-explorer`, preview label is `wiki` so preview-first is wiki.preview.casuconsulto.click; porkbun CNAME fact kept as one-time setup); recomp-launcher direct `vercel deploy --prod --yes --scope ...` replaced with the driver (slug `recomp-launcher`, recomp-launcher.preview.casuconsulto.click, `VERCEL_SCOPE` marked fossil). 343-harness: deployment section describes a live systemd instance, no pre-driver commands to replace — preserved as the spec a future manifest would encode, added the no-registry-entry note (no slug invented). no registry entry, flagged only, no deploy section added: ssr-kit, gigglebitch-vscode, ozmos343, etymography. other stale flags: 343-harness status line says main is at 78f676e (dec 5) with accounting unmerged — stale on its face, preserved; etymography config still references `build/deploy-wordspace.sh` + a `VERCEL_SCOPE` deploy line (pre-driver machinery named in passing, no deploy section to rewrite). preservation checks passed on all seven.
