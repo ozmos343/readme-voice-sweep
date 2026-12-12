@@ -7,12 +7,12 @@ status: pending / done / failed / skipped. update status, date, and commit after
 
 | batch | repo | readme | bytes | local clone | status | date | commit |
 |---|---|---|---|---|---|---|---|
-| 1 | gigglebitch | README.md | 42211 | — | pending | | |
-| 2 | retention-pond | README.md | 36347 | ~/workspace/retention-pond | pending | | |
-| 2 | ozmos-343 | README.md | 2268 | — | pending | | |
-| 2 | rhymecrafter | README.md | 1342 | — | pending | | |
-| 3 | specs | README.md | 34573 | ~/workspace/specs | pending | | |
-| 3 | markus-mirror | README.md | 2495 | — | pending | | |
+| 1 | gigglebitch | README.md | 42211 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 2 | retention-pond | README.md | 36347 | ~/workspace/retention-pond | done | 2026-12-12 | f7eab87 |
+| 2 | ozmos-343 | README.md | 2268 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 2 | rhymecrafter | README.md | 1342 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 3 | specs | README.md | 34573 | ~/workspace/specs | done | 2026-12-12 | 9253ce3 |
+| 3 | markus-mirror | README.md | 2495 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
 | 3 | daily | README.md | 1936 | — | pending | | |
 | 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | pending | | |
 | 4 | 343-harness | README.md | 20897 | — | pending | | |
@@ -65,3 +65,5 @@ status: pending / done / failed / skipped. update status, date, and commit after
 batch byte loads: [42211, 39957, 39779, 39885, 39568, 39564, 40107, 39960, 39637]
 
 notes: dash-refresh, cads-api, tasks-api were private at inventory time (another sweep is handling visibility/descriptions — do not touch those here; clone via gh works either way).
+
+batch 2026-12-12 13:11 cst: retention-pond + specs done (local clones). gigglebitch, ozmos-343, rhymecrafter, markus-mirror failed — fresh clones under clones/ failed an execution-risk check; git/editing inside them needs oz's explicit go-ahead before retry. stale flags: retention-pond v1.0.0 framing vs v1.5.2 stated, manual sudo cp + caddy install (pre-driver for oz's box), title still `# tunes-add`; markus-mirror direct `vercel deploy --prod` line (pre-driver, spotted in plain read, not yet rewritten).
