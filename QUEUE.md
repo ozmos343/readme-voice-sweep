@@ -1,0 +1,67 @@
+# readme voice sweep queue
+
+oz directive 2026-12-12 ~13:04 cst: rewrite all readmes in the documentation voice, staggered over a few hours, done today.
+
+54 repos, all with readmes, 0 forks, 0 archived, 360,668 readme bytes total. 9 batches x 6 repos, size-balanced, one batch every 45 minutes.
+status: pending / done / failed / skipped. update status, date, and commit after each repo.
+
+| batch | repo | readme | bytes | local clone | status | date | commit |
+|---|---|---|---|---|---|---|---|
+| 1 | gigglebitch | README.md | 42211 | — | pending | | |
+| 2 | retention-pond | README.md | 36347 | ~/workspace/retention-pond | pending | | |
+| 2 | ozmos-343 | README.md | 2268 | — | pending | | |
+| 2 | rhymecrafter | README.md | 1342 | — | pending | | |
+| 3 | specs | README.md | 34573 | ~/workspace/specs | pending | | |
+| 3 | markus-mirror | README.md | 2495 | — | pending | | |
+| 3 | daily | README.md | 1936 | — | pending | | |
+| 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | pending | | |
+| 4 | 343-harness | README.md | 20897 | — | pending | | |
+| 4 | living-wiki-explorer | README.md | 5025 | — | pending | | |
+| 4 | ssr-kit | README.md | 4960 | ~/workspace/ssr-kit | pending | | |
+| 4 | gigglebitch-vscode | README.md | 3349 | ~/workspace/gigglebitch-vscode | pending | | |
+| 4 | ozmos343 | README.md | 2939 | — | pending | | |
+| 4 | etymography | README.md | 1359 | — | pending | | |
+| 4 | recomp-launcher | README.md | 1356 | — | pending | | |
+| 5 | ipa-repo | README.md | 20752 | ~/workspace/ipa-repo | pending | | |
+| 5 | docs-site | README.md | 6241 | ~/workspace/docs-site | pending | | |
+| 5 | cads-api | README.md | 4301 | ~/workspace/cads-api | pending | | |
+| 5 | casuconsulto.click | README.md | 3084 | — | pending | | |
+| 5 | preview-host | README.md | 2557 | ~/workspace/preview-host | pending | | |
+| 5 | tcpbot | README.md | 2110 | — | pending | | |
+| 5 | euthymia | README.md | 523 | ~/workspace/euthymia | pending | | |
+| 6 | deploy-budget | README.md | 11920 | ~/workspace/deploy-budget | pending | | |
+| 6 | bownser | README.md | 8469 | — | pending | | |
+| 6 | themes | README.md | 6341 | ~/workspace/themes | pending | | |
+| 6 | cybergnosis | README.md | 4482 | — | pending | | |
+| 6 | lyrics-database | README.md | 3149 | — | pending | | |
+| 6 | taskitus | README.md | 2639 | — | pending | | |
+| 6 | journal-reader | README.md | 2069 | — | pending | | |
+| 6 | markus-web | README.md | 495 | ~/workspace/markus-web | pending | | |
+| 7 | wake-trigger | README.md | 11409 | ~/workspace/wake-trigger | pending | | |
+| 7 | kinesys | README.md | 8509 | — | pending | | |
+| 7 | player | README.md | 7161 | ~/workspace/vercel-apps/player | pending | | |
+| 7 | gigglebitch-core | README.md | 3856 | ~/workspace/gigglebitch-core | pending | | |
+| 7 | gigglebitch-bot | README.md | 3344 | — | pending | | |
+| 7 | queue-viewer | README.md | 2845 | — | pending | | |
+| 7 | signals-dawapi | README.md | 1802 | — | pending | | |
+| 7 | projects-hub | README.md | 1181 | — | pending | | |
+| 8 | hypr-spotlight-harness | README.md | 10695 | — | pending | | |
+| 8 | hypr-screenshot-indexer | README.md | 8969 | — | pending | | |
+| 8 | casu-mcp | README.md | 7718 | ~/workspace/casu-mcp | pending | | |
+| 8 | tasks-api | README.md | 3567 | ~/workspace/tasks-api | pending | | |
+| 8 | rng | README.md | 3319 | ~/workspace/vercel-apps/rng | pending | | |
+| 8 | audio-ransom-note | README.md | 2875 | ~/workspace/audio-ransom-note | pending | | |
+| 8 | ipa-playground | README.md | 1512 | — | pending | | |
+| 8 | gigglebitch-web | README.md | 1305 | — | pending | | |
+| 9 | kinesys-service | README.md | 10290 | ~/workspace/kinesys-service | pending | | |
+| 9 | streaming-irc | README.md | 9222 | — | pending | | |
+| 9 | 343-engine | README.md | 8400 | ~/workspace/343-engine | pending | | |
+| 9 | trackist | README.md | 3477 | — | pending | | |
+| 9 | suno-explorer | README.md | 2997 | — | pending | | |
+| 9 | art-plates | README.md | 2530 | — | pending | | |
+| 9 | essays-reader | README.md | 2255 | — | pending | | |
+| 9 | orchestration | README.md | 466 | — | pending | | |
+
+batch byte loads: [42211, 39957, 39779, 39885, 39568, 39564, 40107, 39960, 39637]
+
+notes: dash-refresh, cads-api, tasks-api were private at inventory time (another sweep is handling visibility/descriptions — do not touch those here; clone via gh works either way).
