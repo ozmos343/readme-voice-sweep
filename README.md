@@ -34,11 +34,13 @@ boilerplate earns it. the joke is load-bearing or it isn't there.
 ## the stagger
 
 54 repos, all with readmes (360,668 bytes total), 0 forks, 0 archived.
-9 batches balanced by readme bytes (~40kb per batch), not by repo count —
+batches balanced by readme bytes (~40kb per batch), not by repo count —
 batch 1 is gigglebitch alone at 42kb, later batches hold 7-8 small
-repos. one batch every 45 minutes via the `readme-voice-sweep` cron.
-first batch 13:11 cst, last batch ~19:11 cst — done today, inside oz's
-21:30 proactivity window.
+repos (batch 10 holds the three small repos requeued 2026-12-12 after
+the fresh-clone block). one batch every 45 minutes via the
+`readme-voice-sweep` cron; each run takes every pending repo in the
+lowest-numbered batch that still has pending repos, and no repos from
+later batches.
 
 ## each run
 
