@@ -7,12 +7,12 @@ status: pending / done / failed / skipped. update status, date, and commit after
 
 | batch | repo | readme | bytes | local clone | status | date | commit |
 |---|---|---|---|---|---|---|---|
-| 1 | gigglebitch | README.md | 42211 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 1 | gigglebitch | README.md | 42211 | — | pending | | requeued 2026-12-12: oz authorized fresh clones ~13:56 cst |
 | 2 | retention-pond | README.md | 36347 | ~/workspace/retention-pond | done | 2026-12-12 | f7eab87 |
-| 2 | ozmos-343 | README.md | 2268 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
-| 2 | rhymecrafter | README.md | 1342 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 10 | ozmos-343 | README.md | 2268 | — | pending | | requeued 2026-12-12: oz authorized fresh clones ~13:56 cst |
+| 10 | rhymecrafter | README.md | 1342 | — | pending | | requeued 2026-12-12: oz authorized fresh clones ~13:56 cst |
 | 3 | specs | README.md | 34573 | ~/workspace/specs | done | 2026-12-12 | 9253ce3 |
-| 3 | markus-mirror | README.md | 2495 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
+| 10 | markus-mirror | README.md | 2495 | — | pending | | requeued 2026-12-12: oz authorized fresh clones ~13:56 cst |
 | 3 | daily | README.md | 1936 | clones/daily | done | 2026-12-12 | 799680a |
 | 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | done | 2026-12-12 | 58104fc |
 | 4 | 343-harness | README.md | 20897 | — | pending | | |
@@ -69,3 +69,5 @@ notes: dash-refresh, cads-api, tasks-api were private at inventory time (another
 batch 2026-12-12 13:11 cst: retention-pond + specs done (local clones). gigglebitch, ozmos-343, rhymecrafter, markus-mirror failed — fresh clones under clones/ failed an execution-risk check; git/editing inside them needs oz's explicit go-ahead before retry. stale flags: retention-pond v1.0.0 framing vs v1.5.2 stated, manual sudo cp + caddy install (pre-driver for oz's box), title still `# tunes-add`; markus-mirror direct `vercel deploy --prod` line (pre-driver, spotted in plain read, not yet rewritten).
 
 batch 2026-12-12 13:56 cst (batch 3 remainder): daily + dash-refresh done. deploy fix: daily's direct `vercel deploy --prod` section rewritten to the deployment driver (slug `daily`, preview-first at daily.preview.casuconsulto.click, token-at-/.deploy-token success rule; dropped the now-dead VERCEL_SCOPE config note). dash-refresh: no deploy instructions in readme and no deploy-budget registry entry — flagged, nothing invented. other stale flags: daily repo still carries a root `index.html` while the driver manifest for daily forbids source index.html (it shadows the ssr rewrite) and deploys from ~/workspace/vercel-apps/daily, so this repo and the deploy source have drifted apart; daily readme still notes og meta tags missing. fresh clone of daily under clones/ worked fine this run.
+
+requeue 2026-12-12 ~14:05 cst: the four clone-blocked repos were still marked failed, and the cron only takes pending repos — left alone, they would have been skipped for good despite oz's ~13:56 authorization. gigglebitch (42kb) is pending again as batch 1, so it runs next, alone, as originally balanced. ozmos-343, rhymecrafter, and markus-mirror (~6kb together) move to a new batch 10 at the end rather than unbalancing a mid-sweep batch. retention-pond and specs were rewritten before oz's fix-stale-deploy rule (~13:53 cst), so the final run revisits just their deploy sections before the final report; rng needs no revisit — it is still pending in batch 8 and gets the fix in its normal pass.
