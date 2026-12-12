@@ -17,22 +17,33 @@ boilerplate earns it. the joke is load-bearing or it isn't there.
   and any structure that carries information. voice changes, facts don't.
 - never invent features, purpose, or history the readme doesn't state.
 - pure autogen boilerplate gets a minimal touch, not a comedy set.
-- stale instructions (e.g. a pre-driver deploy command) are preserved but
-  flagged in the batch report, not silently rewritten or silently kept.
+- stale deploy instructions are fixed during the sweep, not preserved
+  (oz, 2026-12-12 ~13:53 cst): a pre-driver deploy pathway (direct vercel
+  cli deploy, hand-staged copy sets, deploy scripts, manual rsync/scp)
+  gets rewritten to the deployment-driver pathway —
+  `~/workspace/deploy-budget/driver/deploy.py <slug> [--channel preview]`
+  with `--what`/`--why-prod`/`--verified`, success = driver token observed
+  live at `/.deploy-token`, preview-first at
+  `<label>.preview.casuconsulto.click`. use the project's actual registry
+  slug from `~/workspace/deploy-budget/registry.json`; no registry entry,
+  say so in the readme and flag it in the report — never invent a slug.
+  other stale instructions (non-deploy) are preserved and flagged.
 - descriptions and repo visibility are a different sweep's job. don't
   touch them here.
 
 ## the stagger
 
 54 repos, all with readmes (360,668 bytes total), 0 forks, 0 archived.
-9 batches of 6 repos, size-balanced (~40kb of readme per batch), one
-batch every 45 minutes via the `readme-voice-sweep` cron. first batch 13:11 cst,
-last batch ~19:11 cst —
-done today, inside oz's 21:30 proactivity window.
+9 batches balanced by readme bytes (~40kb per batch), not by repo count —
+batch 1 is gigglebitch alone at 42kb, later batches hold 7-8 small
+repos. one batch every 45 minutes via the `readme-voice-sweep` cron.
+first batch 13:11 cst, last batch ~19:11 cst — done today, inside oz's
+21:30 proactivity window.
 
 ## each run
 
-1. read `QUEUE.md`, take the next 6 pending repos (one batch).
+1. read `QUEUE.md`, take every pending repo in the lowest-numbered
+   batch that still has pending repos, and no repos from later batches.
 2. for each: use the local clone if listed (pull first, check branch —
    some working trees are shared; never commit on a branch that isn't
    the repo's default without checking), else clone fresh under
@@ -45,7 +56,8 @@ done today, inside oz's 21:30 proactivity window.
    this repo too, so the queue on github matches reality.
 6. report the batch briefly to the web-media-player chat
    (a2029c4a-480e-477c-ba1b-62c5fc32ca97): repos done, any failures,
-   any stale-instruction flags.
+   deploy-section fixes, other stale-instruction flags, batches
+   remaining.
 7. failure on a repo: mark failed with the reason in QUEUE.md, move on.
    no retry loops.
 8. queue empty (no pending): final report to the chat, then remove the

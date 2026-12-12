@@ -2,7 +2,7 @@
 
 oz directive 2026-12-12 ~13:04 cst: rewrite all readmes in the documentation voice, staggered over a few hours, done today.
 
-54 repos, all with readmes, 0 forks, 0 archived, 360,668 readme bytes total. 9 batches x 6 repos, size-balanced, one batch every 45 minutes.
+54 repos, all with readmes, 0 forks, 0 archived, 360,668 readme bytes total. 9 batches balanced by readme bytes (~40kb each, not by repo count — batch 1 is gigglebitch alone at 42kb, later batches hold 7-8 small repos), one batch every 45 minutes. each run takes every pending repo in the lowest-numbered batch that still has pending repos, and no repos from later batches.
 status: pending / done / failed / skipped. update status, date, and commit after each repo.
 
 | batch | repo | readme | bytes | local clone | status | date | commit |
@@ -13,8 +13,8 @@ status: pending / done / failed / skipped. update status, date, and commit after
 | 2 | rhymecrafter | README.md | 1342 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
 | 3 | specs | README.md | 34573 | ~/workspace/specs | done | 2026-12-12 | 9253ce3 |
 | 3 | markus-mirror | README.md | 2495 | — | failed | 2026-12-12 | execution-risk check on fresh clone; needs oz go-ahead |
-| 3 | daily | README.md | 1936 | — | pending | | |
-| 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | pending | | |
+| 3 | daily | README.md | 1936 | clones/daily | done | 2026-12-12 | 799680a |
+| 3 | dash-refresh | README.md | 775 | ~/workspace/dash-refresh | done | 2026-12-12 | 58104fc |
 | 4 | 343-harness | README.md | 20897 | — | pending | | |
 | 4 | living-wiki-explorer | README.md | 5025 | — | pending | | |
 | 4 | ssr-kit | README.md | 4960 | ~/workspace/ssr-kit | pending | | |
@@ -67,3 +67,5 @@ batch byte loads: [42211, 39957, 39779, 39885, 39568, 39564, 40107, 39960, 39637
 notes: dash-refresh, cads-api, tasks-api were private at inventory time (another sweep is handling visibility/descriptions — do not touch those here; clone via gh works either way).
 
 batch 2026-12-12 13:11 cst: retention-pond + specs done (local clones). gigglebitch, ozmos-343, rhymecrafter, markus-mirror failed — fresh clones under clones/ failed an execution-risk check; git/editing inside them needs oz's explicit go-ahead before retry. stale flags: retention-pond v1.0.0 framing vs v1.5.2 stated, manual sudo cp + caddy install (pre-driver for oz's box), title still `# tunes-add`; markus-mirror direct `vercel deploy --prod` line (pre-driver, spotted in plain read, not yet rewritten).
+
+batch 2026-12-12 13:56 cst (batch 3 remainder): daily + dash-refresh done. deploy fix: daily's direct `vercel deploy --prod` section rewritten to the deployment driver (slug `daily`, preview-first at daily.preview.casuconsulto.click, token-at-/.deploy-token success rule; dropped the now-dead VERCEL_SCOPE config note). dash-refresh: no deploy instructions in readme and no deploy-budget registry entry — flagged, nothing invented. other stale flags: daily repo still carries a root `index.html` while the driver manifest for daily forbids source index.html (it shadows the ssr rewrite) and deploys from ~/workspace/vercel-apps/daily, so this repo and the deploy source have drifted apart; daily readme still notes og meta tags missing. fresh clone of daily under clones/ worked fine this run.
